@@ -53,8 +53,12 @@ services:
     stdin_open: true
     environment:
       - CHOKIDAR_USEPOLLING=true
+      - REACT_APP_API_URL=/api
     build:
       context: ./blog-ui
+      args:
+        - CLIENT_PORT=$CLIENT_PORT
+        - REACT_APP_API_URL=/api
     volumes:
       - ./blog-ui:/src
       - /src/node_modules
